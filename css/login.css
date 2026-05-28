@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #020617;
+}
+
+/* 🌐 Network Canvas */
+#networkCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* 🟣 Card (DIFFERENT COLOR) */
+.login-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 330px;
+    padding: 35px;
+
+    background: rgba(139, 92, 246, 0.15); /* purple glass */
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    backdrop-filter: blur(15px);
+
+    border-radius: 15px;
+    color: white;
+
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+    text-align: center;
+}
+
+/* Title */
+.login-card h2 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #cbd5f5;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #6366f1;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    outline: none;
+}
+
+.input-box label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #a5b4fc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Floating */
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -8px;
+    left: 8px;
+    background: #020617;
+    padding: 0 5px;
+    font-size: 12px;
+    color: #818cf8;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+
+    background: linear-gradient(45deg, #3b82f6, #6366f1);
+    color: white;
+
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #6366f1;
+}
+
+/* Error */
+#errorMsg {
+    margin-top: 10px;
+    color: #f87171;
+    font-size: 13px;
+}

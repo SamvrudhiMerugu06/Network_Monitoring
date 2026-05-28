@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NetMonitor Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>🌐 NetMonitor</h2>
+    <ul>
+        <li class="active">Dashboard</li>
+        <li onclick="goTo('pages/monitoring.html')">Monitoring</li>
+        <li onclick="goTo('pages/anomaly.html')">Anomalies</li>
+        <li onclick="goTo('pages/reports.html')">Reports</li>
+        <li onclick="goTo('pages/settings.html')">Settings</li>
+    </ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h3>📊 Dashboard</h3>
+        <div class="profile">👤 Admin</div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h4>Total Devices</h4>
+            <p id="devices">--</p>
+        </div>
+
+        <div class="card">
+            <h4>Active Connections</h4>
+            <p id="connections">--</p>
+        </div>
+
+        <div class="card">
+            <h4>Anomalies</h4>
+            <p id="anomalies" class="red">--</p>
+        </div>
+
+        <div class="card">
+            <h4>Status</h4>
+            <p id="status" class="green">--</p>
+        </div>
+
+    </div>
+
+    <!-- Graph Section -->
+    <div class="graphs">
+
+    <div class="graph-box">
+        <canvas id="trafficChart"></canvas>
+    </div>
+
+    <div class="graph-box">
+        <canvas id="bandwidthChart"></canvas>
+    </div>
+
+</div>
+
+    <!-- Alerts -->
+    <div class="alerts">
+        <h3>🚨 Recent Alerts</h3>
+        <ul id="alertsList">
+            <li>Loading alerts...</li>
+        </ul>
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+<script>
+// Fetch Dashboard Data
+fetch("http://127.0.0.1:5000/api/dashboard")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("devices").innerText = data.devices;
+    document.getElementById("connections").innerText = data.connections;
+    document.getElementById("anomalies").innerText = data.anomalies;
+    document.getElementById("status").innerText = data.status;
+});
+
+// Fetch Alerts (from anomalies API)
+fetch("http://127.0.0.1:5000/api/anomalies")
+.then(res => res.json())
+.then(data => {
+    let list = document.getElementById("alertsList");
+    list.innerHTML = "";
+
+    data.slice(0, 3).forEach(a => {
+        list.innerHTML += `<li>⚠ ${a.issue}</li>`;
+    });
+});
+</script>
+
+</body>
+</html>

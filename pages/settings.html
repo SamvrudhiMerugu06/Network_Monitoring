@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>🌐 NetMonitor</h2>
+    <ul>
+        <li onclick="goTo('../index.html')">Dashboard</li>
+        <li onclick="goTo('monitoring.html')">Monitoring</li>
+        <li onclick="goTo('anomaly.html')">Anomalies</li>
+        <li onclick="goTo('reports.html')">Reports</li>
+        <li class="active">Settings</li>
+    </ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="navbar">
+        <h3>⚙️ Settings</h3>
+    </div>
+
+    <!-- Settings Box -->
+    <div class="reports-box">
+        <h3>System Configuration</h3>
+
+        <!-- Traffic Threshold -->
+        <p>Traffic Threshold: <span id="trafficValue">200</span></p>
+        <input type="range" id="trafficSlider" min="50" max="500" value="200">
+
+        <!-- Alert Sensitivity -->
+        <p>Alert Sensitivity: <span id="sensitivityValue">5</span></p>
+        <input type="range" id="sensitivitySlider" min="1" max="10" value="5">
+
+        <!-- Refresh Rate -->
+        <p>Refresh Rate (seconds)</p>
+        <input type="number" id="refreshRate" value="5">
+
+        <!-- Max Devices -->
+        <p>Max Devices</p>
+        <input type="number" id="maxDevices" value="100">
+
+        <br><br>
+
+        <!-- Toggles -->
+        <label>
+            <input type="checkbox" id="alertsToggle" checked> Enable Alerts
+        </label>
+        <br>
+
+        <label>
+            <input type="checkbox" id="aiToggle" checked> Enable AI Detection
+        </label>
+
+        <br><br>
+
+        <!-- Save Button -->
+        <button id="saveBtn">💾 Save Settings</button>
+    </div>
+
+</div>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

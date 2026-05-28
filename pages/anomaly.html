@@ -1,0 +1,49 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anomalies</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌐 NetMonitor</h2>
+    <ul>
+        <li onclick="goTo('../index.html')">Dashboard</li>
+        <li onclick="goTo('monitoring.html')">Monitoring</li>
+        <li class="active">Anomalies</li>
+        <li onclick="goTo('reports.html')">Reports</li>
+        <li onclick="goTo('settings.html')">Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="navbar">
+        <h3>🚨 Anomaly Detection</h3>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Device</th>
+                    <th>Issue</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="anomalyTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
